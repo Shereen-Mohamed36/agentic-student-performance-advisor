@@ -12,7 +12,6 @@ The agent operates as a stateful **LangGraph** loop capped at **5 iterations** p
 3. **Conditional Edges:** Routes execution dynamically—stopping early once sufficient information is gathered, or forcing a summarized response if the 5-iteration limit is reached.
 
 
-
 ---
 
 ## Core Tools & Capabilities
