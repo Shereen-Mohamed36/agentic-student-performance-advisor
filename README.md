@@ -1,8 +1,8 @@
-# 🎓 Student Performance Advisor — Agentic AI System
+# Student Performance Advisor — Agentic AI System
 
 An intelligent academic advising assistant built with **LangGraph** that dynamically orchestrates **Machine Learning**, **Vector RAG (ChromaDB)**, and **Graph Knowledge Base (Neo4j)** tools to predict student performance, identify course prerequisites, and recommend personalized study strategies.
 
-> **Course:** Introduction to Data Science — Agentic AI Project (Project 5)
+
 
 ---
 
