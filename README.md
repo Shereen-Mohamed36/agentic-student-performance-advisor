@@ -2,7 +2,6 @@
 
 An intelligent academic advising assistant built with **LangGraph** that dynamically orchestrates **Machine Learning**, **Vector RAG (ChromaDB)**, and **Graph Knowledge Base (Neo4j)** tools to predict student performance, identify course prerequisites, and recommend personalized study strategies.
 
-<img width="1601" height="683" alt="bloom-visualisation" src="https://github.com/user-attachments/assets/bd50186f-d84b-4818-af0f-d3c5f07ab9cc" />
 
 ---
 
