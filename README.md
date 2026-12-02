@@ -21,7 +21,7 @@ The agent operates as a stateful **LangGraph** loop capped at **5 iterations** p
 
 | Tool | Technology | Purpose |
 | :--- | :--- | :--- |
-| **1. Performance Predictor** | `Scikit-Learn` (Regression) | Predicts expected exam scores based on study hours, attendance, and past grades, and simulates *"what-if"* improvement scenarios. |
+| **1. Performance Predictor** | `Scikit-Learn` (Regression) | Predicts expected performance scores based on study hours, sleep hours, and past grades, and simulates *"what-if"* improvement scenarios. |
 | **2. Study Guide Retriever** | `ChromaDB` + `HuggingFace Embeddings` | Performs semantic search across academic study guides (Pomodoro, Active Recall, Spaced Repetition, Exam Prep). |
 | **3. Course Knowledge Graph** | `Neo4j` (Cypher) | Maps relationships between courses, prerequisites (`REQUIRES`), covered topics (`COVERS`), and curated learning resources (`RECOMMENDED_RESOURCE`). |
 
