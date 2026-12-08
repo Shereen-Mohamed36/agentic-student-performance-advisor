@@ -4,11 +4,13 @@ import sys
 import chromadb
 from chromadb.errors import NotFoundError
 from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
+from chromadb.utils.embedding_functions.onnx_mini_lm_l6_v2 import ONNXMiniLM_L6_V2
 
 
-PROJECT_DIR = Path(__file__).resolve().parent
-DOCUMENTS_DIR = PROJECT_DIR / "documents"
-DATABASE_DIR = PROJECT_DIR / "chroma_db"
+PROJECT_DIR = Path(__file__).resolve().parents[1]
+DOCUMENTS_DIR = PROJECT_DIR / "data" / "documents"
+DATABASE_DIR = PROJECT_DIR / "artifacts" / "chroma_db"
+ONNXMiniLM_L6_V2.DOWNLOAD_PATH = str(PROJECT_DIR / "artifacts" / "chroma_models")
 COLLECTION_NAME = "study_guides"
 CHUNK_WORDS = 90
 OVERLAP_WORDS = 15
@@ -84,7 +86,7 @@ def retrieve_passages(question, top_k=3):
             embedding_function=DefaultEmbeddingFunction(),
         )
     except NotFoundError:
-        raise RuntimeError("Build the database first: py -3.13 study_db.py build") from None
+        raise RuntimeError("Build the database first: python -m tools.study_db build") from None
 
     passage_count = collection.count()
     if passage_count == 0:

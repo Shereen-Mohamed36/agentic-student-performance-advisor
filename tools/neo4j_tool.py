@@ -1,8 +1,9 @@
 import json
+from config import NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD, NEO4J_DATABASE
 from neo4j import GraphDatabase
 
-URI = "neo4j://127.0.0.1:7687"
-AUTH = ("neo4j", "Your_password")
+URI = NEO4J_URI
+AUTH = (NEO4J_USERNAME, NEO4J_PASSWORD)
 
 def query_course_graph(search_term: str) -> str:
     """
@@ -11,8 +12,10 @@ def query_course_graph(search_term: str) -> str:
     """
     driver = None
     try:
+        if not NEO4J_PASSWORD:
+            return json.dumps({"status": "error", "message": "Set NEO4J_PASSWORD in .env."})
         driver = GraphDatabase.driver(URI, auth=AUTH)
-        with driver.session() as session:
+        with driver.session(database=NEO4J_DATABASE) as session:
             cypher_query = """
             MATCH (c:Course)
             WHERE toLower(c.name) CONTAINS toLower($term) OR toLower(c.code) CONTAINS toLower($term)
